@@ -1,139 +1,843 @@
-:root {
-  --dark: #222323;
-  --light: #f0f6f0;
+/*!
+ * 1-bit — a two-colour theme for SugarCube 2
+ * https://github.com/chandlertee/sugarcube-theme-1bit
+ * MIT License · Chandler Thompson
+ *
+ * Rules this theme keeps:
+ *   - Two colours. No greys, no opacity, no fades. State is shown with
+ *     inversion, line style (solid/dashed/double), and dithering.
+ *   - One "pixel" = --1bit-size / 16. Every stroke is a multiple of it,
+ *     so lines sit on the same grid as the font.
+ *   - Text sizes are whole multiples of 16px, so monogram stays crisp.
+ */
 
-  /* Default Theme */
-  --bg-color: var(--dark);
-  --text-color: var(--light);
+/* ------------------------------------------------------------------ *
+ * Tokens
+ * ------------------------------------------------------------------ */
+
+:root {
+  --1bit-dark: #222323;
+  --1bit-light: #f0f6f0;
+
+  --1bit-size: 32px; /* 16px multiples only: 16, 32, 48, 64 */
+  --1bit-px: calc(var(--1bit-size) / 16);
+  --1bit-font: monospace;
+
+  --1bit-bar-width: 12em;   /* sidebar */
+  --1bit-measure: 64ch;     /* passage line length */
+
+  /* Default: dark */
+  --bg: var(--1bit-dark);
+  --fg: var(--1bit-light);
+  color-scheme: dark;
 }
 
+/* Follow the OS unless the player picked a theme in Settings (see 1bit.js) */
 @media (prefers-color-scheme: light) {
-  :root {
-    --bg-color: var(--light);
-    --text-color: var(--dark);
+  :root:not([data-1bit-theme="dark"]) {
+    --bg: var(--1bit-light);
+    --fg: var(--1bit-dark);
+    color-scheme: light;
   }
+}
+:root[data-1bit-theme="light"] {
+  --bg: var(--1bit-light);
+  --fg: var(--1bit-dark);
+  color-scheme: light;
+}
+
+:root {
+  /* Dither patterns: 50% checkerboard and 25% sparse grid, one pixel per cell */
+  --1bit-dither-50: repeating-conic-gradient(var(--fg) 0 25%, var(--bg) 0 50%)
+    0 0 / calc(var(--1bit-px) * 2) calc(var(--1bit-px) * 2);
+  --1bit-dither-25: conic-gradient(from 90deg at var(--1bit-px) var(--1bit-px), var(--bg) 75%, var(--fg) 0)
+    0 0 / calc(var(--1bit-px) * 2) calc(var(--1bit-px) * 2);
+  --1bit-line: var(--1bit-px) solid var(--fg);
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+
+html {
+  font-family: var(--1bit-font);
+  font-size: var(--1bit-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  font-smooth: never;
+  text-rendering: optimizeSpeed;
 }
 
 body {
-  color: var(--text-color);
-  background-color: var(--bg-color);
-  font-family: monospace;
+  color: var(--fg);
+  background-color: var(--bg);
 }
 
-
-/* UI Bar */
-#ui-bar {
-  color: var(--text-color);
-  background-color: var(--bg-color);
-  border-right: 1px solid var(--text-color);
-}
-#ui-bar-tray button {
-    color: var(--text-color);
-    background-color: var(--bg-color);
-    border: 1px solid var(--text-color);
-}
-#ui-bar-tray button:not(:disabled):hover {
-    background-color: var(--text-color);
-    border-color: var(--bg-color);
-  	color: var(--bg-color);
-}
-#ui-bar-tray button:disabled {
-    color: var(--text-color);
-    border-color: var(--text-color);
-  	opacity: 20%;
-}
-#menu ul {
-    margin: 1em 0 0;
-    padding: 0;
-    list-style: none;
-    border: 1px solid var(--text-color);
-}
-#menu li a {
-    color: var(--text-color);
-    text-transform: uppercase;
-}
-#menu li a:hover {
-  background-color: var(--text-color);
-  color: var(--bg-color);
-  border-color: var(--bg-color);
-}
-#menu li:not(:first-child) {
-    border-top: 1px solid var(--text-color);
+code, kbd, pre, samp, var, button, input, select, textarea {
+  font-family: var(--1bit-font);
 }
 
-
-/* UI Dialog */
-#ui-dialog-titlebar {
-    background-color: var(--bg-color);
-}
-#ui-dialog-body {
-    background-color: var(--bg-color);
-    border: 1px solid var(--text-color);
-}
-#ui-dialog-body.saves>h2 {
-    background-color: var(--bg-color);
-}
-#ui-dialog-body.saves>:not(:first-child) {
-    border-top: 1px solid var(--text-color);
-}
-#ui-dialog-body.saves .empty {
-    color: var(--text-color);
-}
-#ui-dialog-body.saves #saves-list button {
-    color: var(--text-color);
-    border: 1px solid var(--text-color);
-}
-#ui-dialog-body.saves #saves-list button:not(:disabled):hover {
-    background-color: var(--text-color);
-    border-color: var(--bg-color);
-  	color: var(--bg-color);
-}
-#saves-list tr {
-	border: 1px solid var(--text-color);
-}
-#ui-dialog-close {
-    color: var(--text-color);
-}
-#ui-dialog-close:hover {
-    background-color: var(--text-color);
-    border-color: var(--text-color);
-  	color: var(--bg-color);
-}
-#ui-dialog-body.saves #saves-list button.delete:not(:disabled), #ui-dialog-body.saves button[id=saves-clear]:not(:disabled) {
-    background-color: var(--bg-color);
-    border-color: var(--text-color);
-}
-#ui-dialog-body.saves #saves-list button.delete:not(:disabled):hover, #ui-dialog-body.saves button[id=saves-clear]:not(:disabled):hover {
-    background-color: var(--text-color);
-    border-color: var(--bg-color);
-}
-#ui-dialog-body.saves #saves-list button:disabled {
-    color: var(--text-color);
-    border-color: var(--text-color);
-  	opacity: 20%;
-}
-#ui-dialog-body.saves #saves-list button.load:not(:disabled) {
-    background-color: var(--bg-color);
-    border-color: var(--text-color);
-}
-#ui-dialog-body.saves #saves-list button.load:not(:disabled):hover {
-    background-color: var(--text-color);
-    border-color: var(--bg-color);
+::selection {
+  color: var(--bg);
+  background-color: var(--fg);
 }
 
+:focus,
+html[data-outlines] :focus {
+  outline: var(--1bit-px) dotted var(--fg);
+  outline-offset: var(--1bit-px);
+}
+
+img, canvas, video {
+  image-rendering: pixelated;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-color: var(--fg) var(--bg);
+}
+::-webkit-scrollbar-corner,
+::-webkit-scrollbar-track {
+  background-color: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--fg);
+  border: var(--1bit-px) solid var(--bg);
+}
+
+/* No fades: things appear, they don't dissolve through grey */
+.passage,
+.passage-in,
+.macro-append-insert, .macro-linkappend-insert, .macro-linkprepend-insert,
+.macro-linkreplace-insert, .macro-prepend-insert, .macro-repeat-insert,
+.macro-replace-insert, .macro-timed-insert,
+#ui-overlay, #ui-overlay.open, #ui-dialog.open,
+a, button {
+  transition: none;
+}
+.passage-in,
+.macro-append-in, .macro-linkappend-in, .macro-linkprepend-in,
+.macro-linkreplace-in, .macro-prepend-in, .macro-repeat-in,
+.macro-replace-in, .macro-timed-in {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ *
+ * Layout (SugarCube sizes these in em; re-fit them to the larger type)
+ * ------------------------------------------------------------------ */
+
+#story {
+  margin: 1.5em;
+  margin-left: calc(var(--1bit-bar-width) + 1.5em);
+}
+#ui-bar.stowed ~ #story {
+  margin-left: 3.5em;
+}
+#passages {
+  max-width: var(--1bit-measure);
+}
+.passage {
+  line-height: 1.5;
+}
+@media screen and (max-width: 1136px) {
+  #story { margin-left: calc(var(--1bit-bar-width) + 1em); margin-right: 1em; }
+  #ui-bar.stowed ~ #story { margin-left: 3em; }
+}
+@media screen and (max-width: 768px) {
+  #story,
+  #ui-bar.stowed ~ #story { margin-left: 3em; margin-right: 0.5em; }
+}
+
+/* ------------------------------------------------------------------ *
+ * Type
+ * ------------------------------------------------------------------ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: normal;
+  line-height: 1;
+  margin: 1em 0 0.5em;
+}
+h1 { font-size: 2em; }
+h2 { font-size: 1.5em; }
+h3 { font-size: 1em; text-transform: uppercase; }
+h4, h5, h6 {
+  font-size: 1em;
+  text-decoration: underline;
+  text-decoration-thickness: var(--1bit-px);
+  text-underline-offset: calc(var(--1bit-px) * 2);
+}
+
+b, strong { font-weight: normal; text-transform: uppercase; }
+em, i { font-style: normal; text-decoration: underline dotted; text-decoration-thickness: var(--1bit-px); text-underline-offset: calc(var(--1bit-px) * 2); }
+small { font-size: 0.5em; }
+
+mark,
+.highlight,
+.marked {
+  color: var(--bg);
+  background-color: var(--fg);
+  font-weight: normal;
+  font-style: normal;
+}
+
+hr,
+#ui-bar hr,
+#ui-dialog-body hr {
+  border: none;
+  border-top: var(--1bit-line);
+  background: none;
+  height: 0;
+}
+
+blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: calc(var(--1bit-px) * 2) solid var(--fg);
+}
+
+code, kbd, samp {
+  font-size: 1em;
+  padding: 0 calc(var(--1bit-px) * 2);
+}
+code {
+  color: var(--bg);
+  background-color: var(--fg);
+}
+kbd {
+  border: var(--1bit-line);
+  border-bottom-width: calc(var(--1bit-px) * 2);
+}
+pre {
+  border: var(--1bit-line);
+  padding: 0.5em;
+}
+pre code {
+  color: inherit;
+  background: none;
+  padding: 0;
+}
+
+abbr[title] {
+  border-bottom: none;
+  text-decoration: underline dotted;
+}
+
+ul { list-style: square; }
+
+/* Tables (passages only; the Saves list and debug watch are tables too) */
+.passage table {
+  border-collapse: collapse;
+}
+.passage caption {
+  padding: 0 0 0.25em;
+  text-transform: uppercase;
+}
+.passage th,
+.passage td {
+  border: var(--1bit-line);
+  padding: 0 0.5em;
+}
+.passage th {
+  color: var(--bg);
+  background-color: var(--fg);
+  font-weight: normal;
+  text-align: left;
+}
+
+/* ------------------------------------------------------------------ *
+ * Links
+ * ------------------------------------------------------------------ */
+
+a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-thickness: var(--1bit-px);
+  text-underline-offset: calc(var(--1bit-px) * 2);
+}
+a:hover,
+html[data-outlines] a:focus {
+  color: var(--bg);
+  background-color: var(--fg);
+  text-decoration: none;
+}
+a:visited {
+  color: var(--fg);
+}
+
+/* Link to a passage that doesn't exist */
+a.link-broken,
+a.link-broken:hover,
+html[data-outlines] a.link-broken:focus {
+  color: var(--fg);
+  background-color: transparent;
+  text-decoration: underline wavy;
+  text-decoration-thickness: var(--1bit-px);
+}
+
+/* <<link>> that's been disabled, or a passage link with no destination */
+a[disabled],
+span.link-disabled {
+  color: var(--fg);
+  background-color: transparent;
+  text-decoration: line-through;
+  text-decoration-thickness: var(--1bit-px);
+}
+
+/* ------------------------------------------------------------------ *
+ * Buttons
+ * Default: outline. Hover: invert. On (toggles): invert.
+ * Disabled: dashed. Destructive: double border.
+ * ------------------------------------------------------------------ */
 
 button {
-    color: var(--text-color);
-    background-color: var(--bg-color);
-    border: 1px solid var(--text-color);
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-line);
+  border-radius: 0;
+  padding: 0 0.5em;
 }
-button:disabled {
-    background-color: var(--bg-color);
-    border: 1px solid var(--text-color);
-  	opacity: 20%;
+button:hover,
+html[data-outlines] button:focus {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
 }
-button:not(:disabled):hover {
-    color: var(--bg-color);
-    background-color: var(--text-color);
-    border: 1px solid var(--bg-color);
+button:disabled,
+button:disabled:hover {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-px) dashed var(--fg);
+}
+
+/* ------------------------------------------------------------------ *
+ * Form controls (<<textbox>>, <<numberbox>>, <<textarea>>, <<listbox>>,
+ * <<checkbox>>, <<radiobutton>>, Settings range sliders)
+ * ------------------------------------------------------------------ */
+
+input,
+select,
+textarea {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-line);
+  border-radius: 0;
+  padding: 0 0.25em;
+}
+input[type=text] { min-width: min(12em, 100%); }
+textarea { min-width: min(18em, 100%); }
+input, select, textarea { max-width: 100%; box-sizing: border-box; }
+
+input:hover,
+select:hover,
+textarea:hover,
+html[data-outlines] input:focus,
+html[data-outlines] select:focus,
+html[data-outlines] textarea:focus {
+  background-color: var(--bg);
+  border-color: var(--fg);
+  box-shadow: inset 0 0 0 var(--1bit-px) var(--fg);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-px) dashed var(--fg);
+  box-shadow: none;
+}
+
+::placeholder {
+  color: var(--fg);
+  opacity: 1;
+  text-decoration: underline dotted;
+}
+
+/* <<listbox>> and the Settings list control */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 1.25em;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--fg) 50%),
+    linear-gradient(135deg, var(--fg) 50%, transparent 50%);
+  background-position:
+    calc(100% - 0.5em) 55%,
+    calc(100% - 0.5em + calc(var(--1bit-px) * 3)) 55%;
+  background-size: calc(var(--1bit-px) * 3) calc(var(--1bit-px) * 3);
+  background-repeat: no-repeat;
+}
+select:hover,
+html[data-outlines] select:focus {
+  background-color: var(--bg);
+}
+option {
+  color: var(--fg);
+  background-color: var(--bg);
+}
+
+/* <<checkbox>> and <<radiobutton>> */
+input[type=checkbox],
+input[type=radio] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  min-width: 0;
+  margin: 0 0.25em;
+  padding: 0;
+  vertical-align: middle;
+}
+input[type=radio] {
+  border-radius: 50%;
+}
+input[type=checkbox]:checked,
+input[type=radio]:checked {
+  background-color: var(--fg);
+  box-shadow: inset 0 0 0 calc(var(--1bit-px) * 2) var(--bg);
+}
+input[type=checkbox]:checked:hover,
+input[type=radio]:checked:hover {
+  box-shadow: inset 0 0 0 var(--1bit-px) var(--fg), inset 0 0 0 calc(var(--1bit-px) * 2) var(--bg);
+}
+
+/* Range (Settings range controls) */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+input[type=range]:hover { box-shadow: none; }
+input[type=range]::-webkit-slider-runnable-track {
+  background: var(--1bit-dither-50);
+  border: var(--1bit-line);
+  border-radius: 0;
+  height: calc(var(--1bit-px) * 4);
+}
+input[type=range]::-moz-range-track {
+  background: var(--1bit-dither-50);
+  border: var(--1bit-line);
+  border-radius: 0;
+  height: calc(var(--1bit-px) * 4);
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  background: var(--fg);
+  border: var(--1bit-px) solid var(--bg);
+  outline: var(--1bit-line);
+  border-radius: 0;
+  height: calc(var(--1bit-px) * 8);
+  width: calc(var(--1bit-px) * 4);
+  margin-top: calc(var(--1bit-px) * -3);
+}
+input[type=range]::-moz-range-thumb {
+  background: var(--fg);
+  border: var(--1bit-px) solid var(--bg);
+  outline: var(--1bit-line);
+  border-radius: 0;
+  height: calc(var(--1bit-px) * 8);
+  width: calc(var(--1bit-px) * 4);
+}
+input[type=range]:focus::-webkit-slider-runnable-track {
+  background: var(--1bit-dither-50);
+}
+
+/* <progress> and <meter>: solid when good, dithered as it gets worse */
+progress,
+meter {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 0.5em;
+  background: var(--bg);
+  border: var(--1bit-line);
+  border-radius: 0;
+}
+progress::-webkit-progress-bar { background: var(--bg); }
+progress::-webkit-progress-value { background: var(--fg); }
+progress::-moz-progress-bar { background: var(--fg); }
+
+meter::-webkit-meter-bar { background: var(--bg); border: none; border-radius: 0; height: 100%; }
+meter::-webkit-meter-optimum-value { background: var(--fg); }
+meter::-webkit-meter-suboptimum-value { background: var(--1bit-dither-50); }
+meter::-webkit-meter-even-less-good-value { background: var(--1bit-dither-25); }
+meter::-moz-meter-bar { background: var(--fg); }
+meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--1bit-dither-50); }
+meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--1bit-dither-25); }
+
+fieldset {
+  border: var(--1bit-line);
+  margin: 1em 0;
+  padding: 0 0.5em 0.5em;
+}
+legend {
+  padding: 0 0.25em;
+  text-transform: uppercase;
+}
+
+/* <<type>> cursor — monogram has no ▐, so draw a block */
+.macro-type-cursor::after {
+  content: "\00a0";
+  display: inline-block;
+  width: 0.5em;
+  background-color: var(--fg);
+  animation-timing-function: steps(1, end);
+}
+
+/* ------------------------------------------------------------------ *
+ * Error views (bad macro, broken script)
+ * ------------------------------------------------------------------ */
+
+.error-view {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-left: none;
+  outline: var(--1bit-line);
+}
+.error-view > .error-toggle,
+.error-view > .error-toggle:hover,
+html[data-outlines] .error-view > .error-toggle:focus {
+  color: var(--bg);
+  background-color: transparent;
+  border: none;
+}
+.error-view > .error-source:not([hidden]) {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-px) solid var(--bg);
+}
+
+/* ------------------------------------------------------------------ *
+ * UI bar (sidebar)
+ * ------------------------------------------------------------------ */
+
+#ui-bar {
+  color: var(--fg);
+  background-color: var(--bg);
+  border-right: var(--1bit-line);
+  width: var(--1bit-bar-width);
+}
+#ui-bar.stowed {
+  left: calc(var(--1bit-bar-width) * -1 + 2.5em);
+}
+@media screen and (max-width: 1136px) {
+  #ui-bar.stowed { left: calc(var(--1bit-bar-width) * -1 + 2.5em); }
+}
+
+#ui-bar-tray {
+  font-size: 0.5em;
+  top: 0.75em;
+}
+#ui-bar-tray button {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-line);
+  padding: 0.5em;
+}
+#ui-bar-tray button:hover,
+html[data-outlines] #ui-bar-tray button:focus {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+#ui-bar-tray button:disabled {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-px) dashed var(--fg);
+}
+button#ui-bar-toggle {
+  right: 0.75em;
+  border-right: var(--1bit-line);
+}
+#ui-bar-body {
+  margin: 2.5em 0 0;
+  padding: 0 0.75em;
+  line-height: 1.5;
+}
+#ui-bar-body > :not(:first-child) {
+  margin-top: 0.5em;
+}
+#ui-bar a {
+  text-decoration: none;
+}
+
+#story-title {
+  font-size: 1em;
+  font-weight: normal;
+  line-height: 1;
+  padding: 0.25em;
+  color: var(--bg);
+  background-color: var(--fg);
+  text-transform: uppercase;
+}
+#story-author {
+  font-weight: normal;
+  margin-top: 1em;
+}
+
+/* Main menu: StoryMenu + Saves/Settings/Restart/Share */
+#menu ul {
+  border: var(--1bit-line);
+}
+#menu li:not(:first-child) {
+  border-top: var(--1bit-line);
+}
+#menu li a {
+  color: var(--fg);
+  border: none;
+  padding: 0 0.5em;
+  text-align: left;
+}
+#menu li a:hover,
+html[data-outlines] #menu li a:focus {
+  color: var(--bg);
+  background-color: var(--fg);
+  border: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Dialogs (Saves, Settings, Restart, Jump To, Share, Dialog API)
+ * ------------------------------------------------------------------ */
+
+#ui-overlay {
+  background: var(--1bit-dither-50);
+}
+#ui-overlay.open {
+  opacity: 1;
+}
+
+#ui-dialog {
+  max-width: min(48ch, calc(100vw - 1em));
+  border: var(--1bit-line);
+  box-shadow: calc(var(--1bit-px) * 4) calc(var(--1bit-px) * 4) 0 var(--fg);
+}
+#ui-dialog-titlebar {
+  color: var(--bg);
+  background-color: var(--fg);
+}
+#ui-dialog-title {
+  font-size: 1em;
+  font-weight: normal;
+  padding: 0 3em 0 0.5em;
+  text-align: left;
+}
+#ui-dialog-close {
+  color: var(--bg);
+  background-color: var(--fg);
+  border: none;
+  font-size: 0.75em;
+}
+#ui-dialog-close:hover,
+html[data-outlines] #ui-dialog-close:focus {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: none;
+}
+#ui-dialog-body {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: none;
+  line-height: 1.5;
+}
+
+/* Saves */
+#ui-dialog-body.saves > :not(:first-child),
+#ui-dialog-body.saves tr:not(:first-child) {
+  border-top: var(--1bit-line);
+}
+#ui-dialog-body.saves > h2 {
+  color: var(--fg);
+  background-color: var(--bg);
+  text-transform: uppercase;
+  border-bottom: var(--1bit-px) dashed var(--fg);
+}
+#ui-dialog-body.saves .empty {
+  color: var(--fg);
+}
+#ui-dialog-body.saves .details {
+  font-size: 0.5em;
+}
+#ui-dialog-body.saves #saves-list button,
+#ui-dialog-body.saves #saves-list button.load:not(:disabled) {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-line);
+}
+#ui-dialog-body.saves #saves-list button:not(:disabled):hover,
+#ui-dialog-body.saves #saves-list button.load:not(:disabled):hover {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+#ui-dialog-body.saves #saves-list button:disabled {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-px) dashed var(--fg);
+}
+/* Destructive: double border */
+#ui-dialog-body.saves #saves-list button.delete:not(:disabled),
+#ui-dialog-body.saves button[id=saves-clear]:not(:disabled) {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: calc(var(--1bit-px) * 3) double var(--fg);
+}
+#ui-dialog-body.saves #saves-list button.delete:not(:disabled):hover,
+#ui-dialog-body.saves button[id=saves-clear]:not(:disabled):hover {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--bg);
+}
+
+/* Settings */
+#ui-dialog-body.settings div[id|=header-body]:not(:first-child) {
+  border-top: var(--1bit-line);
+}
+#ui-dialog-body.settings h2[id|=header-heading] {
+  font-size: 1em;
+  text-transform: uppercase;
+}
+#ui-dialog-body.settings p[id|=header-desc],
+#ui-dialog-body.settings p[id|=setting-desc] {
+  font-size: 0.5em;
+}
+#ui-dialog-body.settings button[id|=setting-control] {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-line);
+  padding: 0 0.5em;
+}
+#ui-dialog-body.settings button[id|=setting-control]:hover {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+/* On = inverted */
+#ui-dialog-body.settings button[id|=setting-control].enabled {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+#ui-dialog-body.settings button[id|=setting-control].enabled:hover {
+  color: var(--fg);
+  background-color: var(--bg);
+}
+#ui-dialog-body.settings input[type=range][id|=setting-control] {
+  max-width: 35vw;
+}
+
+/* Jump To / Share (list dialogs) */
+#ui-dialog-body.list li:not(:first-child) {
+  border-top: var(--1bit-line);
+}
+#ui-dialog-body.list li a {
+  color: var(--fg);
+  border: none;
+  padding: 0 0.5em;
+  text-decoration: none;
+}
+#ui-dialog-body.list li a:hover,
+html[data-outlines] #ui-dialog-body.list li a:focus {
+  color: var(--bg);
+  background-color: var(--fg);
+  border: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Loading screen
+ * Applies once the stylesheet has loaded; the very first frame is
+ * SugarCube's own.
+ * ------------------------------------------------------------------ */
+
+#init-screen {
+  font-family: var(--1bit-font);
+  font-weight: normal;
+  color: var(--fg);
+  background-color: var(--bg);
+}
+html[data-init=no-js] #init-no-js {
+  color: var(--fg);
+}
+html[data-init=loading] #init-loading {
+  border-color: transparent;
+  border-top-color: var(--fg);
+  border-bottom-color: var(--fg);
+  border-radius: 0;
+  animation-timing-function: steps(4, end);
+}
+
+/* ------------------------------------------------------------------ *
+ * Debug mode (Test in Twine / Config.debug)
+ * Kept at 1x (16px) — it's a tool, not the story.
+ * ------------------------------------------------------------------ */
+
+#debug-bar,
+#debug-bar-watch {
+  font-size: 0.5em;
+  color: var(--fg);
+  background-color: var(--bg);
+  border-left: var(--1bit-line);
+  border-top: var(--1bit-line);
+}
+#debug-bar-watch div {
+  color: var(--fg);
+}
+#debug-bar-watch tr:nth-child(2n) {
+  background-color: transparent;
+}
+#debug-bar-watch tr + tr {
+  border-top: var(--1bit-px) dotted var(--fg);
+}
+#debug-bar-watch .watch-delete {
+  color: var(--fg);
+  background-color: transparent;
+}
+#debug-bar-toggle,
+#debug-bar-views-toggle,
+#debug-bar-watch-toggle {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-line);
+}
+#debug-bar-toggle:hover,
+#debug-bar-views-toggle:hover,
+#debug-bar-watch-toggle:hover {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+#debug-bar-watch:not([hidden]) ~ div #debug-bar-watch-toggle,
+html[data-debug-view] #debug-bar-views-toggle {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+#debug-bar-watch:not([hidden]) ~ div #debug-bar-watch-toggle:hover,
+html[data-debug-view] #debug-bar-views-toggle:hover {
+  color: var(--fg);
+  background-color: var(--bg);
+}
+#debug-bar-hint {
+  font-size: 2em;
+  opacity: 1;
+  color: var(--fg);
+}
+
+html[data-debug-view] .debug {
+  background-color: transparent;
+  outline: var(--1bit-px) dotted var(--fg);
+}
+html[data-debug-view] .debug.hidden,
+html[data-debug-view] .debug.hidden .debug {
+  background-color: transparent;
+  outline-style: dashed;
+}
+html[data-debug-view] .debug[data-name][data-type]::before,
+html[data-debug-view] .debug[data-name][data-type].nonvoid::after {
+  color: var(--bg);
+  background-color: var(--fg);
+  font-family: var(--1bit-font);
 }
