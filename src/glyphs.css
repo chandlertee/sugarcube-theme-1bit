@@ -1,0 +1,95 @@
+/*!
+ * 1-bit glyphs — optional add-on for the 1-bit SugarCube theme
+ * https://github.com/chandlertee/sugarcube-theme-1bit
+ * MIT License · Chandler Thompson
+ *
+ * Swaps SugarCube's built-in icon font for text characters drawn in
+ * monogram, so every mark on screen is on the same pixel grid.
+ * Paste it AFTER 1bit.css.
+ *
+ * Trade-off: these selectors mirror SugarCube 2.37's own icon rules.
+ * A future SugarCube release can rename or add icons; anything this
+ * file misses falls back to the built-in icon, so nothing breaks, it
+ * just looks inconsistent. Tested against SugarCube 2.37.3.
+ */
+
+/* Everything that used the icon font now uses the theme font */
+#ui-bar-tray button::before,
+#menu-core li[id|=menu-item] a::before,
+#ui-dialog-close::before,
+#ui-dialog-body.saves #saves-list button::before,
+#ui-dialog-body.saves .buttons button::before,
+#ui-dialog-body.settings button[id|=setting-control]::after,
+#ui-dialog-body.settings button[id|=setting-control].enabled::after,
+.error-view > .error-toggle::before,
+.error-view > .error::before,
+a.link-external::after,
+#debug-bar-toggle::before,
+#debug-bar-hint::after,
+#debug-bar-passage-play::before,
+#debug-bar-views-toggle::after,
+#debug-bar-watch .watch-delete::before,
+#debug-bar-watch-add::before,
+#debug-bar-watch-all::before,
+#debug-bar-watch-clear::before,
+#debug-bar-watch-toggle::after {
+  font-family: var(--1bit-font) !important;
+  -webkit-font-smoothing: none;
+}
+
+/* UI bar tray */
+#ui-bar-toggle::before               { content: "<"; }
+#ui-bar.stowed #ui-bar-toggle::before { content: ">"; }
+#ui-bar-tray #history-backward::before { content: "←"; }
+#ui-bar-tray #history-forward::before  { content: "→"; }
+#ui-bar-tray #history-jumpto::before   { content: "↓"; }
+#ui-bar-tray button::before { width: auto; font-size: 2em; line-height: 0.5; }
+
+/* Main menu */
+#menu-item-continue a::before { content: ">"; }
+#menu-item-saves a::before    { content: "•"; }
+#menu-item-settings a::before { content: "•"; }
+#menu-item-restart a::before  { content: "•"; }
+#menu-item-share a::before    { content: "•"; }
+
+/* Dialog close — SugarCube puts the icon in as text (U+F00D), so hide it */
+#ui-dialog-close { font-size: 0; width: calc(var(--1bit-size) * 2); }
+#ui-dialog-close::before { content: "×"; font-size: var(--1bit-size); }
+
+/* Saves — monogram's marks are smaller than icon-font glyphs, so scale them up */
+#ui-dialog-body.saves #saves-list button::before { font-size: 2em; line-height: 0.5; }
+#ui-dialog-body.saves button.save::before                  { content: "+"; }
+#ui-dialog-body.saves button.load::before                  { content: ">"; }
+#ui-dialog-body.saves button.delete::before,
+#ui-dialog-body.saves button.delete:disabled::before,
+#ui-dialog-body.saves button[id=saves-clear]::before,
+#ui-dialog-body.saves button[id=saves-clear]:disabled::before { content: "×"; }
+#ui-dialog-body.saves button[id=saves-export]::before       { content: "↑"; }
+#ui-dialog-body.saves button[id=saves-import]::before       { content: "↓"; }
+#ui-dialog-body.saves button[id=saves-disk-save]::before    { content: "↑"; }
+#ui-dialog-body.saves button[id=saves-disk-load]::before    { content: "↓"; }
+
+/* Settings toggles */
+#ui-dialog-body.settings button[id|=setting-control]::after         { content: "[ ]"; }
+#ui-dialog-body.settings button[id|=setting-control].enabled::after { content: "[✓]"; }
+
+/* Errors */
+.error-view > .error-toggle::before         { content: ">"; }
+.error-view > .error-toggle.enabled::before { content: "↓"; }
+.error-view > .error::before                { content: "!"; }
+
+/* External links */
+a.link-external::after { content: "↗"; }
+
+/* Debug bar */
+#debug-bar-toggle::before          { content: "?"; }
+#debug-bar-hint::after             { content: "? →"; }
+#debug-bar-passage-play::before    { content: ">"; }
+#debug-bar-watch .watch-delete::before { content: "×"; }
+#debug-bar-watch-add::before       { content: "+"; }
+#debug-bar-watch-all::before       { content: "*"; }
+#debug-bar-watch-clear::before     { content: "×"; }
+#debug-bar-views-toggle::after,
+#debug-bar-watch-toggle::after     { content: "[ ]"; }
+#debug-bar-watch:not([hidden]) ~ div #debug-bar-watch-toggle::after,
+html[data-debug-view] #debug-bar-views-toggle::after { content: "[✓]"; }
