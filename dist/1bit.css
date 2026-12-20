@@ -1,0 +1,850 @@
+/*!
+ * 1-bit — a two-colour theme for SugarCube 2
+ * https://github.com/chandlertee/sugarcube-theme-1bit
+ * MIT License · Chandler Thompson
+ * Font: monogram by Vinicius Menezio (CC0) — https://datagoblin.itch.io/monogram
+ *
+ * Rules this theme keeps:
+ *   - Two colours. No greys, no opacity, no fades. State is shown with
+ *     inversion, line style (solid/dashed/double), and dithering.
+ *   - One "pixel" = --1bit-size / 16. Every stroke is a multiple of it,
+ *     so lines sit on the same grid as the font.
+ *   - Text sizes are whole multiples of 16px, so monogram stays crisp.
+ */
+
+/* ------------------------------------------------------------------ *
+ * Tokens
+ * ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: "1bit-monogram";
+  src: url("data:font/woff2;base64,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") format("woff2");
+  font-display: block;
+}
+
+:root {
+  --1bit-dark: #222323;
+  --1bit-light: #f0f6f0;
+
+  --1bit-size: 32px; /* 16px multiples only: 16, 32, 48, 64 */
+  --1bit-px: calc(var(--1bit-size) / 16);
+  --1bit-font: "1bit-monogram", monospace;
+
+  --1bit-bar-width: 12em;   /* sidebar */
+  --1bit-measure: 64ch;     /* passage line length */
+
+  /* Default: dark */
+  --bg: var(--1bit-dark);
+  --fg: var(--1bit-light);
+  color-scheme: dark;
+}
+
+/* Follow the OS unless the player picked a theme in Settings (see 1bit.js) */
+@media (prefers-color-scheme: light) {
+  :root:not([data-1bit-theme="dark"]) {
+    --bg: var(--1bit-light);
+    --fg: var(--1bit-dark);
+    color-scheme: light;
+  }
+}
+:root[data-1bit-theme="light"] {
+  --bg: var(--1bit-light);
+  --fg: var(--1bit-dark);
+  color-scheme: light;
+}
+
+:root {
+  /* Dither patterns: 50% checkerboard and 25% sparse grid, one pixel per cell */
+  --1bit-dither-50: repeating-conic-gradient(var(--fg) 0 25%, var(--bg) 0 50%)
+    0 0 / calc(var(--1bit-px) * 2) calc(var(--1bit-px) * 2);
+  --1bit-dither-25: conic-gradient(from 90deg at var(--1bit-px) var(--1bit-px), var(--bg) 75%, var(--fg) 0)
+    0 0 / calc(var(--1bit-px) * 2) calc(var(--1bit-px) * 2);
+  --1bit-line: var(--1bit-px) solid var(--fg);
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+
+html {
+  font-family: var(--1bit-font);
+  font-size: var(--1bit-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  font-smooth: never;
+  text-rendering: optimizeSpeed;
+}
+
+body {
+  color: var(--fg);
+  background-color: var(--bg);
+}
+
+code, kbd, pre, samp, var, button, input, select, textarea {
+  font-family: var(--1bit-font);
+}
+
+::selection {
+  color: var(--bg);
+  background-color: var(--fg);
+}
+
+:focus,
+html[data-outlines] :focus {
+  outline: var(--1bit-px) dotted var(--fg);
+  outline-offset: var(--1bit-px);
+}
+
+img, canvas, video {
+  image-rendering: pixelated;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-color: var(--fg) var(--bg);
+}
+::-webkit-scrollbar-corner,
+::-webkit-scrollbar-track {
+  background-color: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--fg);
+  border: var(--1bit-px) solid var(--bg);
+}
+
+/* No fades: things appear, they don't dissolve through grey */
+.passage,
+.passage-in,
+.macro-append-insert, .macro-linkappend-insert, .macro-linkprepend-insert,
+.macro-linkreplace-insert, .macro-prepend-insert, .macro-repeat-insert,
+.macro-replace-insert, .macro-timed-insert,
+#ui-overlay, #ui-overlay.open, #ui-dialog.open,
+a, button {
+  transition: none;
+}
+.passage-in,
+.macro-append-in, .macro-linkappend-in, .macro-linkprepend-in,
+.macro-linkreplace-in, .macro-prepend-in, .macro-repeat-in,
+.macro-replace-in, .macro-timed-in {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ *
+ * Layout (SugarCube sizes these in em; re-fit them to the larger type)
+ * ------------------------------------------------------------------ */
+
+#story {
+  margin: 1.5em;
+  margin-left: calc(var(--1bit-bar-width) + 1.5em);
+}
+#ui-bar.stowed ~ #story {
+  margin-left: 3.5em;
+}
+#passages {
+  max-width: var(--1bit-measure);
+}
+.passage {
+  line-height: 1.5;
+}
+@media screen and (max-width: 1136px) {
+  #story { margin-left: calc(var(--1bit-bar-width) + 1em); margin-right: 1em; }
+  #ui-bar.stowed ~ #story { margin-left: 3em; }
+}
+@media screen and (max-width: 768px) {
+  #story,
+  #ui-bar.stowed ~ #story { margin-left: 3em; margin-right: 0.5em; }
+}
+
+/* ------------------------------------------------------------------ *
+ * Type
+ * ------------------------------------------------------------------ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: normal;
+  line-height: 1;
+  margin: 1em 0 0.5em;
+}
+h1 { font-size: 2em; }
+h2 { font-size: 1.5em; }
+h3 { font-size: 1em; text-transform: uppercase; }
+h4, h5, h6 {
+  font-size: 1em;
+  text-decoration: underline;
+  text-decoration-thickness: var(--1bit-px);
+  text-underline-offset: calc(var(--1bit-px) * 2);
+}
+
+b, strong { font-weight: normal; text-transform: uppercase; }
+em, i { font-style: normal; text-decoration: underline dotted; text-decoration-thickness: var(--1bit-px); text-underline-offset: calc(var(--1bit-px) * 2); }
+small { font-size: 0.5em; }
+
+mark,
+.highlight,
+.marked {
+  color: var(--bg);
+  background-color: var(--fg);
+  font-weight: normal;
+  font-style: normal;
+}
+
+hr,
+#ui-bar hr,
+#ui-dialog-body hr {
+  border: none;
+  border-top: var(--1bit-line);
+  background: none;
+  height: 0;
+}
+
+blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: calc(var(--1bit-px) * 2) solid var(--fg);
+}
+
+code, kbd, samp {
+  font-size: 1em;
+  padding: 0 calc(var(--1bit-px) * 2);
+}
+code {
+  color: var(--bg);
+  background-color: var(--fg);
+}
+kbd {
+  border: var(--1bit-line);
+  border-bottom-width: calc(var(--1bit-px) * 2);
+}
+pre {
+  border: var(--1bit-line);
+  padding: 0.5em;
+}
+pre code {
+  color: inherit;
+  background: none;
+  padding: 0;
+}
+
+abbr[title] {
+  border-bottom: none;
+  text-decoration: underline dotted;
+}
+
+ul { list-style: square; }
+
+/* Tables (passages only; the Saves list and debug watch are tables too) */
+.passage table {
+  border-collapse: collapse;
+}
+.passage caption {
+  padding: 0 0 0.25em;
+  text-transform: uppercase;
+}
+.passage th,
+.passage td {
+  border: var(--1bit-line);
+  padding: 0 0.5em;
+}
+.passage th {
+  color: var(--bg);
+  background-color: var(--fg);
+  font-weight: normal;
+  text-align: left;
+}
+
+/* ------------------------------------------------------------------ *
+ * Links
+ * ------------------------------------------------------------------ */
+
+a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-thickness: var(--1bit-px);
+  text-underline-offset: calc(var(--1bit-px) * 2);
+}
+a:hover,
+html[data-outlines] a:focus {
+  color: var(--bg);
+  background-color: var(--fg);
+  text-decoration: none;
+}
+a:visited {
+  color: var(--fg);
+}
+
+/* Link to a passage that doesn't exist */
+a.link-broken,
+a.link-broken:hover,
+html[data-outlines] a.link-broken:focus {
+  color: var(--fg);
+  background-color: transparent;
+  text-decoration: underline wavy;
+  text-decoration-thickness: var(--1bit-px);
+}
+
+/* <<link>> that's been disabled, or a passage link with no destination */
+a[disabled],
+span.link-disabled {
+  color: var(--fg);
+  background-color: transparent;
+  text-decoration: line-through;
+  text-decoration-thickness: var(--1bit-px);
+}
+
+/* ------------------------------------------------------------------ *
+ * Buttons
+ * Default: outline. Hover: invert. On (toggles): invert.
+ * Disabled: dashed. Destructive: double border.
+ * ------------------------------------------------------------------ */
+
+button {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-line);
+  border-radius: 0;
+  padding: 0 0.5em;
+}
+button:hover,
+html[data-outlines] button:focus {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+button:disabled,
+button:disabled:hover {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-px) dashed var(--fg);
+}
+
+/* ------------------------------------------------------------------ *
+ * Form controls (<<textbox>>, <<numberbox>>, <<textarea>>, <<listbox>>,
+ * <<checkbox>>, <<radiobutton>>, Settings range sliders)
+ * ------------------------------------------------------------------ */
+
+input,
+select,
+textarea {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-line);
+  border-radius: 0;
+  padding: 0 0.25em;
+}
+input[type=text] { min-width: min(12em, 100%); }
+textarea { min-width: min(18em, 100%); }
+input, select, textarea { max-width: 100%; box-sizing: border-box; }
+
+input:hover,
+select:hover,
+textarea:hover,
+html[data-outlines] input:focus,
+html[data-outlines] select:focus,
+html[data-outlines] textarea:focus {
+  background-color: var(--bg);
+  border-color: var(--fg);
+  box-shadow: inset 0 0 0 var(--1bit-px) var(--fg);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-px) dashed var(--fg);
+  box-shadow: none;
+}
+
+::placeholder {
+  color: var(--fg);
+  opacity: 1;
+  text-decoration: underline dotted;
+}
+
+/* <<listbox>> and the Settings list control */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 1.25em;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--fg) 50%),
+    linear-gradient(135deg, var(--fg) 50%, transparent 50%);
+  background-position:
+    calc(100% - 0.5em) 55%,
+    calc(100% - 0.5em + calc(var(--1bit-px) * 3)) 55%;
+  background-size: calc(var(--1bit-px) * 3) calc(var(--1bit-px) * 3);
+  background-repeat: no-repeat;
+}
+select:hover,
+html[data-outlines] select:focus {
+  background-color: var(--bg);
+}
+option {
+  color: var(--fg);
+  background-color: var(--bg);
+}
+
+/* <<checkbox>> and <<radiobutton>> */
+input[type=checkbox],
+input[type=radio] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  min-width: 0;
+  margin: 0 0.25em;
+  padding: 0;
+  vertical-align: middle;
+}
+input[type=radio] {
+  border-radius: 50%;
+}
+input[type=checkbox]:checked,
+input[type=radio]:checked {
+  background-color: var(--fg);
+  box-shadow: inset 0 0 0 calc(var(--1bit-px) * 2) var(--bg);
+}
+input[type=checkbox]:checked:hover,
+input[type=radio]:checked:hover {
+  box-shadow: inset 0 0 0 var(--1bit-px) var(--fg), inset 0 0 0 calc(var(--1bit-px) * 2) var(--bg);
+}
+
+/* Range (Settings range controls) */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+input[type=range]:hover { box-shadow: none; }
+input[type=range]::-webkit-slider-runnable-track {
+  background: var(--1bit-dither-50);
+  border: var(--1bit-line);
+  border-radius: 0;
+  height: calc(var(--1bit-px) * 4);
+}
+input[type=range]::-moz-range-track {
+  background: var(--1bit-dither-50);
+  border: var(--1bit-line);
+  border-radius: 0;
+  height: calc(var(--1bit-px) * 4);
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  background: var(--fg);
+  border: var(--1bit-px) solid var(--bg);
+  outline: var(--1bit-line);
+  border-radius: 0;
+  height: calc(var(--1bit-px) * 8);
+  width: calc(var(--1bit-px) * 4);
+  margin-top: calc(var(--1bit-px) * -3);
+}
+input[type=range]::-moz-range-thumb {
+  background: var(--fg);
+  border: var(--1bit-px) solid var(--bg);
+  outline: var(--1bit-line);
+  border-radius: 0;
+  height: calc(var(--1bit-px) * 8);
+  width: calc(var(--1bit-px) * 4);
+}
+input[type=range]:focus::-webkit-slider-runnable-track {
+  background: var(--1bit-dither-50);
+}
+
+/* <progress> and <meter>: solid when good, dithered as it gets worse */
+progress,
+meter {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 0.5em;
+  background: var(--bg);
+  border: var(--1bit-line);
+  border-radius: 0;
+}
+progress::-webkit-progress-bar { background: var(--bg); }
+progress::-webkit-progress-value { background: var(--fg); }
+progress::-moz-progress-bar { background: var(--fg); }
+
+meter::-webkit-meter-bar { background: var(--bg); border: none; border-radius: 0; height: 100%; }
+meter::-webkit-meter-optimum-value { background: var(--fg); }
+meter::-webkit-meter-suboptimum-value { background: var(--1bit-dither-50); }
+meter::-webkit-meter-even-less-good-value { background: var(--1bit-dither-25); }
+meter::-moz-meter-bar { background: var(--fg); }
+meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--1bit-dither-50); }
+meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--1bit-dither-25); }
+
+fieldset {
+  border: var(--1bit-line);
+  margin: 1em 0;
+  padding: 0 0.5em 0.5em;
+}
+legend {
+  padding: 0 0.25em;
+  text-transform: uppercase;
+}
+
+/* <<type>> cursor — monogram has no ▐, so draw a block */
+.macro-type-cursor::after {
+  content: "\00a0";
+  display: inline-block;
+  width: 0.5em;
+  background-color: var(--fg);
+  animation-timing-function: steps(1, end);
+}
+
+/* ------------------------------------------------------------------ *
+ * Error views (bad macro, broken script)
+ * ------------------------------------------------------------------ */
+
+.error-view {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-left: none;
+  outline: var(--1bit-line);
+}
+.error-view > .error-toggle,
+.error-view > .error-toggle:hover,
+html[data-outlines] .error-view > .error-toggle:focus {
+  color: var(--bg);
+  background-color: transparent;
+  border: none;
+}
+.error-view > .error-source:not([hidden]) {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-px) solid var(--bg);
+}
+
+/* ------------------------------------------------------------------ *
+ * UI bar (sidebar)
+ * ------------------------------------------------------------------ */
+
+#ui-bar {
+  color: var(--fg);
+  background-color: var(--bg);
+  border-right: var(--1bit-line);
+  width: var(--1bit-bar-width);
+}
+#ui-bar.stowed {
+  left: calc(var(--1bit-bar-width) * -1 + 2.5em);
+}
+@media screen and (max-width: 1136px) {
+  #ui-bar.stowed { left: calc(var(--1bit-bar-width) * -1 + 2.5em); }
+}
+
+#ui-bar-tray {
+  font-size: 0.5em;
+  top: 0.75em;
+}
+#ui-bar-tray button {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-line);
+  padding: 0.5em;
+}
+#ui-bar-tray button:hover,
+html[data-outlines] #ui-bar-tray button:focus {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+#ui-bar-tray button:disabled {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-px) dashed var(--fg);
+}
+button#ui-bar-toggle {
+  right: 0.75em;
+  border-right: var(--1bit-line);
+}
+#ui-bar-body {
+  margin: 2.5em 0 0;
+  padding: 0 0.75em;
+  line-height: 1.5;
+}
+#ui-bar-body > :not(:first-child) {
+  margin-top: 0.5em;
+}
+#ui-bar a {
+  text-decoration: none;
+}
+
+#story-title {
+  font-size: 1em;
+  font-weight: normal;
+  line-height: 1;
+  padding: 0.25em;
+  color: var(--bg);
+  background-color: var(--fg);
+  text-transform: uppercase;
+}
+#story-author {
+  font-weight: normal;
+  margin-top: 1em;
+}
+
+/* Main menu: StoryMenu + Saves/Settings/Restart/Share */
+#menu ul {
+  border: var(--1bit-line);
+}
+#menu li:not(:first-child) {
+  border-top: var(--1bit-line);
+}
+#menu li a {
+  color: var(--fg);
+  border: none;
+  padding: 0 0.5em;
+  text-align: left;
+}
+#menu li a:hover,
+html[data-outlines] #menu li a:focus {
+  color: var(--bg);
+  background-color: var(--fg);
+  border: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Dialogs (Saves, Settings, Restart, Jump To, Share, Dialog API)
+ * ------------------------------------------------------------------ */
+
+#ui-overlay {
+  background: var(--1bit-dither-50);
+}
+#ui-overlay.open {
+  opacity: 1;
+}
+
+#ui-dialog {
+  max-width: min(48ch, calc(100vw - 1em));
+  border: var(--1bit-line);
+  box-shadow: calc(var(--1bit-px) * 4) calc(var(--1bit-px) * 4) 0 var(--fg);
+}
+#ui-dialog-titlebar {
+  color: var(--bg);
+  background-color: var(--fg);
+}
+#ui-dialog-title {
+  font-size: 1em;
+  font-weight: normal;
+  padding: 0 3em 0 0.5em;
+  text-align: left;
+}
+#ui-dialog-close {
+  color: var(--bg);
+  background-color: var(--fg);
+  border: none;
+  font-size: 0.75em;
+}
+#ui-dialog-close:hover,
+html[data-outlines] #ui-dialog-close:focus {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: none;
+}
+#ui-dialog-body {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: none;
+  line-height: 1.5;
+}
+
+/* Saves */
+#ui-dialog-body.saves > :not(:first-child),
+#ui-dialog-body.saves tr:not(:first-child) {
+  border-top: var(--1bit-line);
+}
+#ui-dialog-body.saves > h2 {
+  color: var(--fg);
+  background-color: var(--bg);
+  text-transform: uppercase;
+  border-bottom: var(--1bit-px) dashed var(--fg);
+}
+#ui-dialog-body.saves .empty {
+  color: var(--fg);
+}
+#ui-dialog-body.saves .details {
+  font-size: 0.5em;
+}
+#ui-dialog-body.saves #saves-list button,
+#ui-dialog-body.saves #saves-list button.load:not(:disabled) {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-line);
+}
+#ui-dialog-body.saves #saves-list button:not(:disabled):hover,
+#ui-dialog-body.saves #saves-list button.load:not(:disabled):hover {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+#ui-dialog-body.saves #saves-list button:disabled {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-px) dashed var(--fg);
+}
+/* Destructive: double border */
+#ui-dialog-body.saves #saves-list button.delete:not(:disabled),
+#ui-dialog-body.saves button[id=saves-clear]:not(:disabled) {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: calc(var(--1bit-px) * 3) double var(--fg);
+}
+#ui-dialog-body.saves #saves-list button.delete:not(:disabled):hover,
+#ui-dialog-body.saves button[id=saves-clear]:not(:disabled):hover {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--bg);
+}
+
+/* Settings */
+#ui-dialog-body.settings div[id|=header-body]:not(:first-child) {
+  border-top: var(--1bit-line);
+}
+#ui-dialog-body.settings h2[id|=header-heading] {
+  font-size: 1em;
+  text-transform: uppercase;
+}
+#ui-dialog-body.settings p[id|=header-desc],
+#ui-dialog-body.settings p[id|=setting-desc] {
+  font-size: 0.5em;
+}
+#ui-dialog-body.settings button[id|=setting-control] {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-line);
+  padding: 0 0.5em;
+}
+#ui-dialog-body.settings button[id|=setting-control]:hover {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+/* On = inverted */
+#ui-dialog-body.settings button[id|=setting-control].enabled {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+#ui-dialog-body.settings button[id|=setting-control].enabled:hover {
+  color: var(--fg);
+  background-color: var(--bg);
+}
+#ui-dialog-body.settings input[type=range][id|=setting-control] {
+  max-width: 35vw;
+}
+
+/* Jump To / Share (list dialogs) */
+#ui-dialog-body.list li:not(:first-child) {
+  border-top: var(--1bit-line);
+}
+#ui-dialog-body.list li a {
+  color: var(--fg);
+  border: none;
+  padding: 0 0.5em;
+  text-decoration: none;
+}
+#ui-dialog-body.list li a:hover,
+html[data-outlines] #ui-dialog-body.list li a:focus {
+  color: var(--bg);
+  background-color: var(--fg);
+  border: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Loading screen
+ * Applies once the stylesheet has loaded; the very first frame is
+ * SugarCube's own.
+ * ------------------------------------------------------------------ */
+
+#init-screen {
+  font-family: var(--1bit-font);
+  font-weight: normal;
+  color: var(--fg);
+  background-color: var(--bg);
+}
+html[data-init=no-js] #init-no-js {
+  color: var(--fg);
+}
+html[data-init=loading] #init-loading {
+  border-color: transparent;
+  border-top-color: var(--fg);
+  border-bottom-color: var(--fg);
+  border-radius: 0;
+  animation-timing-function: steps(4, end);
+}
+
+/* ------------------------------------------------------------------ *
+ * Debug mode (Test in Twine / Config.debug)
+ * Kept at 1x (16px) — it's a tool, not the story.
+ * ------------------------------------------------------------------ */
+
+#debug-bar,
+#debug-bar-watch {
+  font-size: 0.5em;
+  color: var(--fg);
+  background-color: var(--bg);
+  border-left: var(--1bit-line);
+  border-top: var(--1bit-line);
+}
+#debug-bar-watch div {
+  color: var(--fg);
+}
+#debug-bar-watch tr:nth-child(2n) {
+  background-color: transparent;
+}
+#debug-bar-watch tr + tr {
+  border-top: var(--1bit-px) dotted var(--fg);
+}
+#debug-bar-watch .watch-delete {
+  color: var(--fg);
+  background-color: transparent;
+}
+#debug-bar-toggle,
+#debug-bar-views-toggle,
+#debug-bar-watch-toggle {
+  color: var(--fg);
+  background-color: var(--bg);
+  border: var(--1bit-line);
+}
+#debug-bar-toggle:hover,
+#debug-bar-views-toggle:hover,
+#debug-bar-watch-toggle:hover {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+#debug-bar-watch:not([hidden]) ~ div #debug-bar-watch-toggle,
+html[data-debug-view] #debug-bar-views-toggle {
+  color: var(--bg);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+#debug-bar-watch:not([hidden]) ~ div #debug-bar-watch-toggle:hover,
+html[data-debug-view] #debug-bar-views-toggle:hover {
+  color: var(--fg);
+  background-color: var(--bg);
+}
+#debug-bar-hint {
+  font-size: 2em;
+  opacity: 1;
+  color: var(--fg);
+}
+
+html[data-debug-view] .debug {
+  background-color: transparent;
+  outline: var(--1bit-px) dotted var(--fg);
+}
+html[data-debug-view] .debug.hidden,
+html[data-debug-view] .debug.hidden .debug {
+  background-color: transparent;
+  outline-style: dashed;
+}
+html[data-debug-view] .debug[data-name][data-type]::before,
+html[data-debug-view] .debug[data-name][data-type].nonvoid::after {
+  color: var(--bg);
+  background-color: var(--fg);
+  font-family: var(--1bit-font);
+}

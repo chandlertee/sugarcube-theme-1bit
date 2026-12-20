@@ -1,0 +1,189 @@
+:: StoryTitle
+1-bit
+
+
+:: StoryData
+{
+  "ifid": "1FEF60CF-B36A-4A11-86C1-488A5428FE4F",
+  "format": "SugarCube",
+  "format-version": "2.37.3",
+  "start": "Start",
+  "zoom": 1
+}
+
+
+:: StorySubtitle
+a SugarCube theme
+
+
+:: StoryAuthor
+Chandler Thompson
+
+
+:: StoryCaption
+Turn <<= State.turns>>
+
+
+:: StoryMenu
+[[Type|Typography]]
+[[Links]]
+[[Forms]]
+[[Reveals]]
+[[Tables & code|Tables]]
+[[Meters]]
+[[Dialogs & errors|Dialogs]]
+
+
+:: StoryShare
+<a href="https://github.com/chandlertee/sugarcube-theme-1bit" class="link-external" target="_blank">Source on GitHub</a>
+
+
+:: StoryInit
+<<set $name to "">>
+<<set $count to 3>>
+<<set $notes to "">>
+<<set $lamp to false>>
+<<set $door to "left">>
+<<set $tool to "lantern">>
+<<set $mood to "calm">>
+
+
+:: Start
+!1-bit
+
+A two-colour theme for [[SugarCube|https://www.motoslave.net/sugarcube/2/]] 2. Every passage in this demo exercises a piece of SugarCube's built-in interface, so you can see the whole surface in one place.
+
+* No greys, no opacity, no fades.
+* State shows through inversion, line style and dithering.
+* Strokes and type share one pixel grid.
+
+Use the sidebar to move around. Open ''Settings'' to switch between Auto, Dark and Light. Save a game or two to fill the ''Saves'' dialog. Add {{{?debug}}} to the address to see debug mode.
+
+[[Start with typography|Typography]]
+
+
+:: Typography [bookmark]
+!Heading one
+!!Heading two
+!!!Heading three
+!!!!Heading four
+
+Body text in monogram. ''Bold'' and //italic// and __underline__ and ==strike== and @@.highlight;highlighted@@ and <mark>marked</mark>. Super^^script^^ and sub~~script~~. <small>Small print, at half size.</small> <abbr title="Interactive fiction">IF</abbr> with a title. Press <kbd>Enter</kbd>.
+
+<<<
+A blockquote, for letters and found documents and the things characters say when they mean it.
+<<<
+
+* Unordered
+* list
+** nested
+
+# Ordered
+# list
+
+----
+
+[[Next: links|Links]]
+
+
+:: Links
+A [[passage link|Typography]]. A link that's been [[visited|Start]]. A [[broken link|No such passage]] to a passage that doesn't exist. <a disabled>A disabled link</a>. <span class="link-disabled">A disabled span link</span>. An <a href="https://twinery.org" class="link-external" target="_blank">external link</a>.
+
+<<link "A link macro">><<goto "Links">><</link>> ← {{{<<link>>}}}
+
+<<cycle "$mood" autoselect>>
+  <<option "calm">>
+  <<option "restless">>
+  <<option "furious">>
+<</cycle>> ← {{{<<cycle>>}}}: click it.
+
+<<button "A button macro">><</button>> <button disabled>A disabled button</button>
+
+[[Next: forms|Forms]]
+
+
+:: Forms [bookmark]
+<label>Name <<textbox "$name" "" autofocus>></label>
+
+<label>Count <<numberbox "$count" 3>></label>
+
+<<textarea "$notes" "">>
+
+<label><<checkbox "$lamp" false true autocheck>> Light the lamp</label>
+
+<label><<radiobutton "$door" "left" autocheck>> Left door</label>
+<label><<radiobutton "$door" "right" autocheck>> Right door</label>
+
+<label>Take <<listbox "$tool" autoselect>>
+  <<option "lantern">>
+  <<option "rope">>
+  <<option "a strange key">>
+<</listbox>></label>
+
+<input type="text" placeholder="Placeholder text"> <input type="text" value="Disabled" disabled>
+
+<fieldset><legend>Fieldset</legend>Grouped controls go here.</fieldset>
+
+[[Next: reveals|Reveals]]
+
+
+:: Reveals
+<<linkappend "Append more text">> — and here it is, no fade.<</linkappend>>
+
+<<linkreplace "Replace this link">>Replaced.<</linkreplace>>
+
+<<timed 1s>>This line arrived after a second.<</timed>>
+
+<<type 40ms>>And this one is typed out, one character at a time, with a block cursor.<</type>>
+
+[[Next: tables and code|Tables]]
+
+
+:: Tables
+|!Item|!Weight|!Notes|h
+|Lantern|2|Needs oil|
+|Rope|5|Thirty feet|
+|Key|0|Opens ''something''|
+|Inventory|c
+
+Inline {{{code}}} and a block:
+
+{{{
+<<set $lamp to true>>
+<<if $lamp>>It is not dark.<</if>>
+}}}
+
+[[Next: meters|Meters]]
+
+
+:: Meters
+Progress
+<progress value="40" max="100"></progress>
+
+Meter — optimum, sub-optimum, even less good
+<meter min="0" max="100" low="30" high="70" optimum="100" value="85"></meter>
+<meter min="0" max="100" low="30" high="70" optimum="100" value="50"></meter>
+<meter min="0" max="100" low="30" high="70" optimum="100" value="15"></meter>
+
+[[Next: dialogs and errors|Dialogs]]
+
+
+:: Dialogs [bookmark]
+<<link "Open a dialog">><<run Dialog.create("A dialog", "demo").wiki("Dialogs come from the [[Dialog API|https://www.motoslave.net/sugarcube/2/docs/#dialog-api]]. The overlay behind this one is a dither, not a transparent black.\n\n<<button 'Close'>><<run Dialog.close()>><</button>>")>><<run Dialog.open()>><</link>>
+
+The built-in dialogs live in the sidebar: Saves, Settings, Restart, Share. The ↓ button in the tray opens Jump To once you have some history.
+
+An error, from a macro that doesn't exist:
+
+<<nosuchmacro>>
+
+[[Back to the start|Start]]
+
+
+:: DemoSettings [script]
+/* Demo-only: extra Settings controls so the dialog shows every control type */
+Setting.addHeader("Demo controls");
+Setting.addToggle("demoToggle", { label: "A toggle", default: true });
+Setting.addToggle("demoToggleOff", { label: "Another toggle", default: false });
+Setting.addRange("demoRange", { label: "A range", min: 0, max: 10, step: 1, default: 5 });
+Config.debug = /[?&]debug\b/.test(location.search);
