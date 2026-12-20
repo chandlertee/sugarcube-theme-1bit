@@ -2,6 +2,7 @@
  * 1-bit — a two-colour theme for SugarCube 2
  * https://github.com/chandlertee/sugarcube-theme-1bit
  * MIT License · Chandler Thompson
+ * Font: monogram by Vinicius Menezio (CC0) — https://datagoblin.itch.io/monogram
  *
  * Rules this theme keeps:
  *   - Two colours. No greys, no opacity, no fades. State is shown with
@@ -15,13 +16,19 @@
  * Tokens
  * ------------------------------------------------------------------ */
 
+@font-face {
+  font-family: "1bit-monogram";
+  src: url("fonts/monogram-extended.woff2") format("woff2");
+  font-display: block;
+}
+
 :root {
   --1bit-dark: #222323;
   --1bit-light: #f0f6f0;
 
   --1bit-size: 32px; /* 16px multiples only: 16, 32, 48, 64 */
   --1bit-px: calc(var(--1bit-size) / 16);
-  --1bit-font: monospace;
+  --1bit-font: "1bit-monogram", monospace;
 
   --1bit-bar-width: 12em;   /* sidebar */
   --1bit-measure: 64ch;     /* passage line length */
