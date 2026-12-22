@@ -6,7 +6,7 @@ A two-colour theme for [SugarCube 2](https://www.motoslave.net/sugarcube/2/) sto
 
 ## Rules it keeps
 
-- **Two colours.** `#222323` and `#f0f6f0`. No greys, no opacity, no fades.
+- **Two colours.** `#222323` and `#f0f6f0`, the [1bit Monitor Glow](https://lospec.com/palette-list/1bit-monitor-glow) palette by Polyducks. No greys, no opacity, no fades.
 - **State without colour.** SugarCube's built-in theme uses green for "on", red for "delete" and grey for "disabled". Here:
   - inverted means *on* or *hovered*
   - a dashed line means *disabled*
@@ -58,5 +58,6 @@ No dependencies beyond Python 3. Pushes to `main` rebuild the demo on GitHub Pag
 ## Credits
 
 - Theme: MIT © Chandler Thompson. See [LICENSE](LICENSE).
+- [1bit Monitor Glow](https://lospec.com/palette-list/1bit-monitor-glow) palette by [Polyducks](https://lospec.com/polyducks), via Lospec.
 - [monogram](https://datagoblin.itch.io/monogram) by Vinicius Menezio: CC0. See [`src/fonts/LICENSE.md`](src/fonts/LICENSE.md).
 - [SugarCube](https://github.com/tmedwards/sugarcube-2) by Thomas Michael Edwards: BSD-2-Clause. It's downloaded at build time for the demo, not included here.
