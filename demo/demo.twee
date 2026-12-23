@@ -51,9 +51,9 @@ Turn <<= State.turns>>
 :: Start
 !1-bit
 
-A two-colour theme for [[SugarCube|https://www.motoslave.net/sugarcube/2/]] 2. Every passage in this demo exercises a piece of SugarCube's built-in interface, so you can see the whole surface in one place.
+A two-color theme for [[SugarCube|https://www.motoslave.net/sugarcube/2/]] 2. Every passage in this demo exercises a piece of SugarCube's built-in interface, so you can see the whole surface in one place.
 
-* No greys, no opacity, no fades.
+* No grays, no opacity, no fades.
 * State shows through inversion, line style and dithering.
 * Strokes and type share one pixel grid.
 
@@ -68,7 +68,7 @@ Use the sidebar to move around. Open ''Settings'' to switch between Auto, Dark a
 !!!Heading three
 !!!!Heading four
 
-Body text in monogram. ''Bold'' and //italic// and __underline__ and ==strike== and @@.highlight;highlighted@@ and <mark>marked</mark>. Super^^script^^ and sub~~script~~. <small>Small print, at half size.</small> <abbr title="Interactive fiction">IF</abbr> with a title. Press <kbd>Enter</kbd>.
+Body text in Unscii. ''Bold'' and //italic// and __underline__ and ==strike== and @@.highlight;highlighted@@ and <mark>marked</mark>. Super^^script^^ and sub~~script~~. <small>Small print, at the same size, because half of 16px would blur.</small> <abbr title="Interactive fiction">IF</abbr> with a title. Press <kbd>Enter</kbd>.
 
 <<<
 A blockquote, for letters and found documents and the things characters say when they mean it.
@@ -87,7 +87,7 @@ A blockquote, for letters and found documents and the things characters say when
 
 
 :: Links
-A [[passage link|Typography]]. A link that's been [[visited|Start]]. A [[broken link|No such passage]] to a passage that doesn't exist. <a disabled>A disabled link</a>. <span class="link-disabled">A disabled span link</span>. An <a href="https://twinery.org" class="link-external" target="_blank">external link</a>.
+A [[passage link|Typography]]. A link that's been [[visited|Start]]. A [[broken link|No such passage]] to a passage that doesn't exist. <a disabled>A deactivated link</a>. <span class="link-disabled">A deactivated span link</span>. An <a href="https://twinery.org" class="link-external" target="_blank">external link</a>.
 
 <<link "A link macro">><<goto "Links">><</link>> ← {{{<<link>>}}}
 
@@ -97,7 +97,7 @@ A [[passage link|Typography]]. A link that's been [[visited|Start]]. A [[broken 
   <<option "furious">>
 <</cycle>> ← {{{<<cycle>>}}}: click it.
 
-<<button "A button macro">><</button>> <button disabled>A disabled button</button>
+<<button "A button macro">><</button>> <button disabled>A deactivated button</button>
 
 [[Next: forms|Forms]]
 
@@ -120,7 +120,7 @@ A [[passage link|Typography]]. A link that's been [[visited|Start]]. A [[broken 
   <<option "a strange key">>
 <</listbox>></label>
 
-<input type="text" placeholder="Placeholder text"> <input type="text" value="Disabled" disabled>
+<input type="text" placeholder="Placeholder text"> <input type="text" value="Deactivated" disabled>
 
 <fieldset><legend>Fieldset</legend>Grouped controls go here.</fieldset>
 
@@ -128,7 +128,7 @@ A [[passage link|Typography]]. A link that's been [[visited|Start]]. A [[broken 
 
 
 :: Reveals
-<<linkappend "Append more text">> — and here it is, no fade.<</linkappend>>
+<<linkappend "Append more text">>, and here it is, no fade.<</linkappend>>
 
 <<linkreplace "Replace this link">>Replaced.<</linkreplace>>
 
@@ -160,7 +160,7 @@ Inline {{{code}}} and a block:
 Progress
 <progress value="40" max="100"></progress>
 
-Meter — optimum, sub-optimum, even less good
+Meter: optimum, sub-optimum, even less good
 <meter min="0" max="100" low="30" high="70" optimum="100" value="85"></meter>
 <meter min="0" max="100" low="30" high="70" optimum="100" value="50"></meter>
 <meter min="0" max="100" low="30" high="70" optimum="100" value="15"></meter>

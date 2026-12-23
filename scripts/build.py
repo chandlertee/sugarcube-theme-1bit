@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, DIST, DOCS, DEMO = ROOT / "src", ROOT / "dist", ROOT / "docs", ROOT / "demo"
-FONT = "fonts/monogram-extended.woff2"
+FONT = "fonts/unscii-16.woff2"
 
 
 def build_dist():

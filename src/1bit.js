@@ -1,5 +1,5 @@
 /*!
- * 1-bit — a two-colour theme for SugarCube 2
+ * 1-bit: a two-color theme for SugarCube 2
  * https://github.com/chandlertee/sugarcube-theme-1bit
  * MIT License · Chandler Thompson
  *

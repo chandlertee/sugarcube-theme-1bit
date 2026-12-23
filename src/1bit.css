@@ -1,15 +1,18 @@
 /*!
- * 1-bit — a two-colour theme for SugarCube 2
+ * 1-bit: a two-color theme for SugarCube 2
  * https://github.com/chandlertee/sugarcube-theme-1bit
  * MIT License · Chandler Thompson
- * Font: monogram by Vinicius Menezio (CC0) — https://datagoblin.itch.io/monogram
+ * Font: Unscii-16 by Viznut (public domain): https://viznut.fi/unscii/
  *
  * Rules this theme keeps:
- *   - Two colours. No greys, no opacity, no fades. State is shown with
+ *   - Two colors. No grays, no opacity, no fades. State is shown with
  *     inversion, line style (solid/dashed/double), and dithering.
  *   - One "pixel" = --1bit-size / 16. Every stroke is a multiple of it,
  *     so lines sit on the same grid as the font.
- *   - Text sizes are whole multiples of 16px, so monogram stays crisp.
+ *   - Text sizes are whole multiples of 16px, so Unscii stays crisp.
+ *
+ * Same tokens as the Hugo theme:
+ * https://github.com/chandlertee/hugo-theme-1bit
  */
 
 /* ------------------------------------------------------------------ *
@@ -17,8 +20,8 @@
  * ------------------------------------------------------------------ */
 
 @font-face {
-  font-family: "1bit-monogram";
-  src: url("fonts/monogram-extended.woff2") format("woff2");
+  font-family: "1bit-unscii";
+  src: url("fonts/unscii-16.woff2") format("woff2");
   font-display: block;
 }
 
@@ -26,12 +29,12 @@
   --1bit-dark: #222323;
   --1bit-light: #f0f6f0;
 
-  --1bit-size: 32px; /* 16px multiples only: 16, 32, 48, 64 */
+  --1bit-size: 16px; /* 16px multiples only: 16, 32, 48, 64 */
   --1bit-px: calc(var(--1bit-size) / 16);
-  --1bit-font: "1bit-monogram", monospace;
+  --1bit-font: "1bit-unscii", monospace;
 
-  --1bit-bar-width: 12em;   /* sidebar */
-  --1bit-measure: 64ch;     /* passage line length */
+  --1bit-bar-width: 15em;   /* sidebar */
+  --1bit-measure: 80ch;     /* passage line length */
 
   /* Default: dark */
   --bg: var(--1bit-dark);
@@ -62,6 +65,17 @@
   --1bit-line: var(--1bit-px) solid var(--fg);
 }
 
+/* Windows high contrast: swap in the player's own two colors and keep the
+   rest of the design. Without this the browser drops every inverted
+   background and dither, and state goes with them. */
+@media screen and (forced-colors: active) {
+  :root {
+    --bg: Canvas !important;
+    --fg: CanvasText !important;
+    forced-color-adjust: none;
+  }
+}
+
 /* ------------------------------------------------------------------ *
  * Base
  * ------------------------------------------------------------------ */
@@ -74,6 +88,9 @@ html {
   -moz-osx-font-smoothing: unset;
   font-smooth: never;
   text-rendering: optimizeSpeed;
+  font-synthesis: none; /* fake bold fills in an 8 until it reads as 0 */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -90,10 +107,11 @@ code, kbd, pre, samp, var, button, input, select, textarea {
   background-color: var(--fg);
 }
 
+/* Focus is a thicker line. Dashed would read as deactivated. */
 :focus,
 html[data-outlines] :focus {
-  outline: var(--1bit-px) dotted var(--fg);
-  outline-offset: var(--1bit-px);
+  outline: calc(var(--1bit-px) * 2) solid var(--fg);
+  outline-offset: 0;
 }
 
 img, canvas, video {
@@ -113,7 +131,7 @@ img, canvas, video {
   border: var(--1bit-px) solid var(--bg);
 }
 
-/* No fades: things appear, they don't dissolve through grey */
+/* No fades: things appear, they don't dissolve through gray */
 .passage,
 .passage-in,
 .macro-append-insert, .macro-linkappend-insert, .macro-linkprepend-insert,
@@ -131,7 +149,7 @@ a, button {
 }
 
 /* ------------------------------------------------------------------ *
- * Layout (SugarCube sizes these in em; re-fit them to the larger type)
+ * Layout (SugarCube sizes these in em)
  * ------------------------------------------------------------------ */
 
 #story {
@@ -162,28 +180,55 @@ a, button {
 
 h1, h2, h3, h4, h5, h6 {
   font-weight: normal;
-  line-height: 1;
-  margin: 1em 0 0.5em;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 1.5rem 0 0.5rem;
 }
-h1 { font-size: 2em; }
-h2 { font-size: 1.5em; }
-h3 { font-size: 1em; text-transform: uppercase; }
-h4, h5, h6 {
-  font-size: 1em;
-  text-decoration: underline;
-  text-decoration-thickness: var(--1bit-px);
+h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+}
+h2 {
+  text-transform: uppercase;
+  border-bottom: var(--1bit-line);
+}
+h3 { text-transform: uppercase; }
+.passage h4::before { content: "> "; }
+.passage h5::before { content: ">> "; }
+.passage h6::before { content: ">>> "; }
+
+/* Unscii has one weight and no italic, so emphasis is drawn */
+strong, b {
+  font-weight: normal;
+  color: var(--bg);
+  background-color: var(--fg);
+  padding: 0 calc(var(--1bit-px) * 2);
+}
+em, i {
+  font-style: normal;
+  text-decoration: underline dotted;
+  text-decoration-thickness: calc(var(--1bit-px) * 2); /* 1px dots run together */
   text-underline-offset: calc(var(--1bit-px) * 2);
 }
-
-b, strong { font-weight: normal; text-transform: uppercase; }
-em, i { font-style: normal; text-decoration: underline dotted; text-decoration-thickness: var(--1bit-px); text-underline-offset: calc(var(--1bit-px) * 2); }
-small { font-size: 0.5em; }
+del, s, u, ins {
+  text-decoration-thickness: var(--1bit-px);
+}
+u, ins {
+  text-underline-offset: calc(var(--1bit-px) * 2);
+}
+small, sub, sup {
+  font-size: 1rem;
+}
 
 mark,
 .highlight,
 .marked {
-  color: var(--bg);
-  background-color: var(--fg);
+  /* a dithered frame: letters this size can't be read on top of a dither */
+  color: var(--fg);
+  background:
+    linear-gradient(var(--bg) 0 0) center / calc(100% - var(--1bit-px) * 6) calc(100% - var(--1bit-px) * 4) no-repeat,
+    var(--1bit-dither-50);
+  padding: calc(var(--1bit-px) * 2) calc(var(--1bit-px) * 5);
   font-weight: normal;
   font-style: normal;
 }
@@ -192,9 +237,8 @@ hr,
 #ui-bar hr,
 #ui-dialog-body hr {
   border: none;
-  border-top: var(--1bit-line);
-  background: none;
-  height: 0;
+  background: var(--1bit-dither-50);
+  height: calc(var(--1bit-px) * 2);
 }
 
 blockquote {
@@ -208,29 +252,41 @@ code, kbd, samp {
   padding: 0 calc(var(--1bit-px) * 2);
 }
 code {
-  color: var(--bg);
-  background-color: var(--fg);
+  box-shadow: inset 0 0 0 var(--1bit-px) var(--fg);
 }
 kbd {
   border: var(--1bit-line);
-  border-bottom-width: calc(var(--1bit-px) * 2);
+  border-bottom-width: calc(var(--1bit-px) * 3);
 }
 pre {
   border: var(--1bit-line);
   padding: 0.5em;
 }
 pre code {
-  color: inherit;
-  background: none;
+  box-shadow: none;
   padding: 0;
 }
 
 abbr[title] {
   border-bottom: none;
-  text-decoration: underline dotted;
+  text-decoration: underline dotted calc(var(--1bit-px) * 2);
 }
 
-ul { list-style: square; }
+/* A square bullet, drawn as a border so it's on the grid. The font's own
+   bullets are narrow slivers. */
+.passage ul {
+  list-style: none;
+}
+.passage ul > li {
+  position: relative;
+}
+.passage ul > li::before {
+  content: "";
+  position: absolute;
+  top: calc(0.75em - var(--1bit-px) * 2);
+  left: -2ch;
+  border: calc(var(--1bit-px) * 3) solid;
+}
 
 /* Tables (passages only; the Saves list and debug watch are tables too) */
 .passage table {
@@ -282,19 +338,19 @@ html[data-outlines] a.link-broken:focus {
   text-decoration-thickness: var(--1bit-px);
 }
 
-/* <<link>> that's been disabled, or a passage link with no destination */
+/* <<link>> that's been deactivated, or a passage link with no destination */
 a[disabled],
 span.link-disabled {
   color: var(--fg);
   background-color: transparent;
-  text-decoration: line-through;
+  text-decoration: underline dashed;
   text-decoration-thickness: var(--1bit-px);
 }
 
 /* ------------------------------------------------------------------ *
  * Buttons
  * Default: outline. Hover: invert. On (toggles): invert.
- * Disabled: dashed. Destructive: double border.
+ * Deactivated: dashed. Destructive: double border.
  * ------------------------------------------------------------------ */
 
 button {
@@ -303,6 +359,7 @@ button {
   border: var(--1bit-line);
   border-radius: 0;
   padding: 0 0.5em;
+  line-height: 1.5;
 }
 button:hover,
 html[data-outlines] button:focus {
@@ -330,6 +387,7 @@ textarea {
   border: var(--1bit-line);
   border-radius: 0;
   padding: 0 0.25em;
+  line-height: 1.5;
 }
 input[type=text] { min-width: min(12em, 100%); }
 textarea { min-width: min(18em, 100%); }
@@ -337,13 +395,16 @@ input, select, textarea { max-width: 100%; box-sizing: border-box; }
 
 input:hover,
 select:hover,
-textarea:hover,
+textarea:hover {
+  background-color: var(--bg);
+  border-color: var(--fg);
+  box-shadow: inset 0 0 0 var(--1bit-px) var(--fg);
+}
 html[data-outlines] input:focus,
 html[data-outlines] select:focus,
 html[data-outlines] textarea:focus {
   background-color: var(--bg);
   border-color: var(--fg);
-  box-shadow: inset 0 0 0 var(--1bit-px) var(--fg);
 }
 
 input:disabled,
@@ -358,21 +419,26 @@ textarea:disabled {
 ::placeholder {
   color: var(--fg);
   opacity: 1;
-  text-decoration: underline dotted;
+  text-decoration: underline dotted calc(var(--1bit-px) * 2);
 }
 
 /* <<listbox>> and the Settings list control */
 select {
   -webkit-appearance: none;
   appearance: none;
-  padding-right: 1.25em;
+  padding-right: 1.5em;
+  /* a triangle, one row of pixels at a time */
   background-image:
-    linear-gradient(45deg, transparent 50%, var(--fg) 50%),
-    linear-gradient(135deg, var(--fg) 50%, transparent 50%);
+    linear-gradient(var(--fg) 0 0), linear-gradient(var(--fg) 0 0),
+    linear-gradient(var(--fg) 0 0), linear-gradient(var(--fg) 0 0);
+  background-size:
+    calc(var(--1bit-px) * 7) var(--1bit-px), calc(var(--1bit-px) * 5) var(--1bit-px),
+    calc(var(--1bit-px) * 3) var(--1bit-px), var(--1bit-px) var(--1bit-px);
   background-position:
-    calc(100% - 0.5em) 55%,
-    calc(100% - 0.5em + calc(var(--1bit-px) * 3)) 55%;
-  background-size: calc(var(--1bit-px) * 3) calc(var(--1bit-px) * 3);
+    right calc(var(--1bit-px) * 6) top calc(var(--1bit-px) * 10),
+    right calc(var(--1bit-px) * 7) top calc(var(--1bit-px) * 11),
+    right calc(var(--1bit-px) * 8) top calc(var(--1bit-px) * 12),
+    right calc(var(--1bit-px) * 9) top calc(var(--1bit-px) * 13);
   background-repeat: no-repeat;
 }
 select:hover,
@@ -390,24 +456,32 @@ input[type=radio] {
   -webkit-appearance: none;
   appearance: none;
   display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
+  width: 0.75rem;
+  height: 0.75rem;
   min-width: 0;
-  margin: 0 0.25em;
+  margin: 0 0.5ch 0 0;
   padding: 0;
   vertical-align: middle;
 }
-input[type=radio] {
-  border-radius: 50%;
-}
-input[type=checkbox]:checked,
-input[type=radio]:checked {
+input[type=checkbox]:checked {
   background-color: var(--fg);
-  box-shadow: inset 0 0 0 calc(var(--1bit-px) * 2) var(--bg);
 }
-input[type=checkbox]:checked:hover,
-input[type=radio]:checked:hover {
-  box-shadow: inset 0 0 0 var(--1bit-px) var(--fg), inset 0 0 0 calc(var(--1bit-px) * 2) var(--bg);
+/* A round border would be smoothed into gray, so the corners are left out:
+   four shadows around a square one pixel smaller on each side */
+input[type=radio] {
+  width: calc(0.75rem - var(--1bit-px) * 2);
+  height: calc(0.75rem - var(--1bit-px) * 2);
+  margin: 0 calc(0.5ch + var(--1bit-px)) 0 var(--1bit-px);
+  border: 0;
+}
+input[type=radio],
+input[type=radio]:hover {
+  box-shadow:
+    0 calc(var(--1bit-px) * -1) var(--fg), 0 var(--1bit-px) var(--fg),
+    calc(var(--1bit-px) * -1) 0 var(--fg), var(--1bit-px) 0 var(--fg);
+}
+input[type=radio]:checked {
+  background: linear-gradient(var(--fg) 0 0) center / calc(100% - var(--1bit-px) * 4) calc(100% - var(--1bit-px) * 4) no-repeat var(--bg);
 }
 
 /* Range (Settings range controls) */
@@ -424,13 +498,13 @@ input[type=range]::-webkit-slider-runnable-track {
   background: var(--1bit-dither-50);
   border: var(--1bit-line);
   border-radius: 0;
-  height: calc(var(--1bit-px) * 4);
+  height: calc(var(--1bit-px) * 6);
 }
 input[type=range]::-moz-range-track {
   background: var(--1bit-dither-50);
   border: var(--1bit-line);
   border-radius: 0;
-  height: calc(var(--1bit-px) * 4);
+  height: calc(var(--1bit-px) * 6);
 }
 input[type=range]::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -438,17 +512,17 @@ input[type=range]::-webkit-slider-thumb {
   border: var(--1bit-px) solid var(--bg);
   outline: var(--1bit-line);
   border-radius: 0;
-  height: calc(var(--1bit-px) * 8);
-  width: calc(var(--1bit-px) * 4);
-  margin-top: calc(var(--1bit-px) * -3);
+  height: calc(var(--1bit-px) * 14);
+  width: calc(var(--1bit-px) * 8);
+  margin-top: calc(var(--1bit-px) * -5);
 }
 input[type=range]::-moz-range-thumb {
   background: var(--fg);
   border: var(--1bit-px) solid var(--bg);
   outline: var(--1bit-line);
   border-radius: 0;
-  height: calc(var(--1bit-px) * 8);
-  width: calc(var(--1bit-px) * 4);
+  height: calc(var(--1bit-px) * 14);
+  width: calc(var(--1bit-px) * 8);
 }
 input[type=range]:focus::-webkit-slider-runnable-track {
   background: var(--1bit-dither-50);
@@ -459,7 +533,7 @@ progress,
 meter {
   -webkit-appearance: none;
   appearance: none;
-  height: 0.5em;
+  height: 0.75em;
   background: var(--bg);
   border: var(--1bit-line);
   border-radius: 0;
@@ -469,6 +543,7 @@ progress::-webkit-progress-value { background: var(--fg); }
 progress::-moz-progress-bar { background: var(--fg); }
 
 meter::-webkit-meter-bar { background: var(--bg); border: none; border-radius: 0; height: 100%; }
+meter::-webkit-meter-inner-element { grid-template-rows: 0 1fr 0; } /* full height */
 meter::-webkit-meter-optimum-value { background: var(--fg); }
 meter::-webkit-meter-suboptimum-value { background: var(--1bit-dither-50); }
 meter::-webkit-meter-even-less-good-value { background: var(--1bit-dither-25); }
@@ -486,7 +561,7 @@ legend {
   text-transform: uppercase;
 }
 
-/* <<type>> cursor — monogram has no ▐, so draw a block */
+/* <<type>> cursor: a full block, one character wide */
 .macro-type-cursor::after {
   content: "\00a0";
   display: inline-block;
@@ -536,14 +611,13 @@ html[data-outlines] .error-view > .error-toggle:focus {
 }
 
 #ui-bar-tray {
-  font-size: 0.5em;
-  top: 0.75em;
+  top: 0.5em;
 }
 #ui-bar-tray button {
   color: var(--fg);
   background-color: var(--bg);
   border: var(--1bit-line);
-  padding: 0.5em;
+  padding: 0.25em;
 }
 #ui-bar-tray button:hover,
 html[data-outlines] #ui-bar-tray button:focus {
@@ -557,7 +631,7 @@ html[data-outlines] #ui-bar-tray button:focus {
   border: var(--1bit-px) dashed var(--fg);
 }
 button#ui-bar-toggle {
-  right: 0.75em;
+  right: 0.375em;
   border-right: var(--1bit-line);
 }
 #ui-bar-body {
@@ -579,7 +653,6 @@ button#ui-bar-toggle {
   padding: 0.25em;
   color: var(--bg);
   background-color: var(--fg);
-  text-transform: uppercase;
 }
 #story-author {
   font-weight: normal;
@@ -598,6 +671,7 @@ button#ui-bar-toggle {
   border: none;
   padding: 0 0.5em;
   text-align: left;
+  text-transform: none;
 }
 #menu li a:hover,
 html[data-outlines] #menu li a:focus {
@@ -618,11 +692,13 @@ html[data-outlines] #menu li a:focus {
 }
 
 #ui-dialog {
-  max-width: min(48ch, calc(100vw - 1em));
+  max-width: min(64ch, calc(100vw - 1em));
   border: var(--1bit-line);
   box-shadow: calc(var(--1bit-px) * 4) calc(var(--1bit-px) * 4) 0 var(--fg);
 }
 #ui-dialog-titlebar {
+  height: 1.5em;
+  min-height: 0;
   color: var(--bg);
   background-color: var(--fg);
 }
@@ -636,7 +712,7 @@ html[data-outlines] #menu li a:focus {
   color: var(--bg);
   background-color: var(--fg);
   border: none;
-  font-size: 0.75em;
+  font-size: 1em;
 }
 #ui-dialog-close:hover,
 html[data-outlines] #ui-dialog-close:focus {
@@ -648,6 +724,7 @@ html[data-outlines] #ui-dialog-close:focus {
   color: var(--fg);
   background-color: var(--bg);
   border: none;
+  height: calc(100% - 1.5em); /* the rest is the title bar */
   line-height: 1.5;
 }
 
@@ -660,13 +737,14 @@ html[data-outlines] #ui-dialog-close:focus {
   color: var(--fg);
   background-color: var(--bg);
   text-transform: uppercase;
-  border-bottom: var(--1bit-px) dashed var(--fg);
+  border-bottom: none;
 }
 #ui-dialog-body.saves .empty {
   color: var(--fg);
 }
 #ui-dialog-body.saves .details {
-  font-size: 0.5em;
+  font-size: 1em;
+  margin-left: 0;
 }
 #ui-dialog-body.saves #saves-list button,
 #ui-dialog-body.saves #saves-list button.load:not(:disabled) {
@@ -706,10 +784,12 @@ html[data-outlines] #ui-dialog-close:focus {
 #ui-dialog-body.settings h2[id|=header-heading] {
   font-size: 1em;
   text-transform: uppercase;
+  border-bottom: none;
 }
 #ui-dialog-body.settings p[id|=header-desc],
 #ui-dialog-body.settings p[id|=setting-desc] {
-  font-size: 0.5em;
+  font-size: 1em;
+  margin: 0;
 }
 #ui-dialog-body.settings button[id|=setting-control] {
   color: var(--fg);
@@ -778,12 +858,11 @@ html[data-init=loading] #init-loading {
 
 /* ------------------------------------------------------------------ *
  * Debug mode (Test in Twine / Config.debug)
- * Kept at 1x (16px) — it's a tool, not the story.
  * ------------------------------------------------------------------ */
 
 #debug-bar,
 #debug-bar-watch {
-  font-size: 0.5em;
+  font-size: 1rem;
   color: var(--fg);
   background-color: var(--bg);
   border-left: var(--1bit-line);
@@ -791,6 +870,7 @@ html[data-init=loading] #init-loading {
 }
 #debug-bar-watch div {
   color: var(--fg);
+  font-style: normal;
 }
 #debug-bar-watch tr:nth-child(2n) {
   background-color: transparent;
@@ -829,6 +909,7 @@ html[data-debug-view] #debug-bar-views-toggle:hover {
 }
 #debug-bar-hint {
   font-size: 2em;
+  right: 1.5em; /* clear of the toggle */
   opacity: 1;
   color: var(--fg);
 }

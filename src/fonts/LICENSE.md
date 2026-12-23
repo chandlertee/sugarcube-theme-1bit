@@ -1,5 +1,7 @@
-# monogram
+# Unscii
 
-`monogram-extended.woff2` is a WOFF2 conversion of `monogram-extended.ttf` (v1.1.0) by Vinicius Menezio — https://datagoblin.itch.io/monogram · https://menez.io/
+`unscii-16.woff2` is made from Viznut's `unscii-16.ttf`: https://viznut.fi/unscii/
 
-Released under Creative Commons Zero v1.0 Universal (public domain dedication), as stated in the font's own license metadata: https://creativecommons.org/publicdomain/zero/1.0/
+Unscii is in the public domain, except for the `unscii-16-full` variant, which is GPL because it includes glyphs from GNU Unifont. This theme uses `unscii-16`, not `unscii-16-full`.
+
+I changed two things: curly quotes are drawn as straight ones, and the baseline sits under the letters instead of at the bottom of the cell. It's the same file my Hugo theme uses, and the script that makes it is there: [`scripts/build-font.py`](https://github.com/chandlertee/hugo-theme-1bit/blob/main/scripts/build-font.py).
